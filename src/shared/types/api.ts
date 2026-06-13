@@ -12,7 +12,7 @@ export interface PaginatedResponse<T> {
   totalPages: number;
 }
 
-export interface PaginationParams {
+export interface PaginationParams extends Record<string, unknown> {
   page?: number;
   pageSize?: number;
   search?: string;
