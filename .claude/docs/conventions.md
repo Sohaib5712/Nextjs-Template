@@ -37,7 +37,58 @@ Reference when unsure about naming, file structure, or style.
 - Use `cn()` from `src/shared/lib/cn.ts` for conditional/merged classes
 - Responsive: mobile-first (`sm:`, `md:`, `lg:`)
 - Spacing: use Tailwind scale (`p-4`, `gap-2`, `space-y-4`) — no arbitrary values unless necessary
-- Colors: use CSS variables via Tailwind theme tokens (`bg-primary`, `text-muted-foreground`) — no hardcoded hex
+
+### Color rule — strictly enforced
+
+**Never use hardcoded Tailwind palette colors.** No `text-red-500`, `bg-blue-600`, `border-gray-200`, etc.
+
+All colors come from CSS variables defined in `src/app/globals.css` and mapped to Tailwind tokens via `@theme inline`. Use those tokens exclusively.
+
+| Token                                        | Use for                                                          |
+| -------------------------------------------- | ---------------------------------------------------------------- |
+| `bg-background` / `text-foreground`          | Page background and body text                                    |
+| `bg-card` / `text-card-foreground`           | Card surfaces                                                    |
+| `bg-primary` / `text-primary-foreground`     | Primary actions, buttons                                         |
+| `bg-secondary` / `text-secondary-foreground` | Secondary actions                                                |
+| `bg-muted` / `text-muted-foreground`         | Subtle backgrounds, placeholder text, helper text                |
+| `bg-accent` / `text-accent-foreground`       | Hover states, highlights                                         |
+| `text-destructive` / `bg-destructive`        | Errors, delete actions                                           |
+| `border-border`                              | All borders (or just `border` — it defaults to `--color-border`) |
+| `bg-input`                                   | Input field backgrounds                                          |
+| `ring-ring`                                  | Focus rings                                                      |
+| `bg-popover` / `text-popover-foreground`     | Dropdowns, tooltips, popovers                                    |
+
+```tsx
+// ✅ Correct
+<p className="text-muted-foreground">Helper text</p>
+<div className="bg-destructive/10 text-destructive">Error state</div>
+<button className="bg-primary text-primary-foreground">Submit</button>
+
+// ❌ Wrong — hardcoded palette colors
+<p className="text-gray-500">Helper text</p>
+<div className="bg-red-100 text-red-600">Error state</div>
+<button className="bg-blue-600 text-white">Submit</button>
+```
+
+Opacity modifiers are fine: `bg-primary/90`, `text-destructive/80`, `bg-muted/50`.
+
+### shadcn/ui component rule
+
+Always check if shadcn has a component before building one from scratch.
+
+```bash
+# Check what's available
+npx shadcn@latest add --help
+
+# Add a component
+npx shadcn@latest add dialog
+npx shadcn@latest add tooltip
+npx shadcn@latest add sheet
+```
+
+The component lands in `src/components/ui/`. Use it directly — do not wrap it in another component unless adding significant behaviour.
+
+If you need a component that combines shadcn primitives with app logic (e.g. a confirmation dialog with specific copy), put it in `src/components/common/`, not `src/components/ui/`.
 
 ---
 

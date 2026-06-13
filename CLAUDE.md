@@ -20,6 +20,9 @@ Read other docs only when relevant — see "When to Read" below.
 - No comments unless the WHY is non-obvious
 - `"use client"` must be the **first line** of any client component
 - Pages (`page.tsx`) are **Server Components** by default — extract interactive parts into `*Client.tsx`
+- **UI components**: always use shadcn/ui from `src/components/ui/` — never build a custom primitive when shadcn has one (`npx shadcn@latest add <name>`)
+- **No inline colors**: never use `text-red-500`, `bg-blue-600`, or any hardcoded Tailwind color — use only CSS variable tokens (`text-destructive`, `bg-primary`, `text-muted-foreground`, etc.) defined in `src/app/globals.css`
+- **No arbitrary Tailwind values** for colors or spacing unless there is no token equivalent — see `.claude/docs/conventions.md` for the full token list
 
 ---
 
